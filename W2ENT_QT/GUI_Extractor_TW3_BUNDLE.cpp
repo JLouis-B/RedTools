@@ -17,7 +17,9 @@ GUI_Extractor_TW3_BUNDLE::GUI_Extractor_TW3_BUNDLE(QWidget *parent) :
     _ui->setupUi(this);
 
     QObject::connect(_ui->pushButton_selectDestFolder, SIGNAL(clicked(bool)), this, SLOT(selectFolder()));
-    QObject::connect(_ui->pushButton_extract, SIGNAL(clicked(bool)), this, SLOT(selectFilesToUnpack()));
+    QObject::connect(_ui->pushButton_selectFiles, SIGNAL(clicked(bool)), this, SLOT(selectFilesToUnpack()));
+    QObject::connect(_ui->pushButton_extract, SIGNAL(clicked(bool)), this, SLOT(extract()));
+    QObject::connect(_ui->lineEdit_destFolder, SIGNAL(textChanged(QString)), this, SLOT(updateExtractButton()));
     QObject::connect(_ui->buttonBox, SIGNAL(accepted()), this, SLOT(accept()));
     QObject::connect(this, SIGNAL(finished(int)), this, SLOT(destroyWindow()));
 
@@ -75,20 +77,9 @@ void GUI_Extractor_TW3_BUNDLE::selectFilesToUnpack()
         QStringList filenames = dialog->selectedFiles();
         delete dialog;
 
-        _filesQueue.clear();
-        foreach (QString filename, filenames)
-        {
-            queueBundleFilesFromDir(filename);
-        }
-
-        _allFilesToProcessCount = _filesQueue.size();
-        _processedFilesCount = 0;
-
-        if (_allFilesToProcessCount > 0)
-        {
-            _ui->pushButton_extract->setEnabled(false);
-            processNextBundleFile();
-        }
+        _selectedPaths = filenames;
+        _ui->label_selection->setText("Selected : " + filenames.join(", "));
+        updateExtractButton();
     }
     else
     {
@@ -98,6 +89,29 @@ void GUI_Extractor_TW3_BUNDLE::selectFilesToUnpack()
     //QString filename = QFileDialog::getOpenFileName(this, "Select a BUNDLE file", "", "*.bundle");
     //if (filename != "")
     //    _ui->lineEdit_dzipFile->setText(filename);
+}
+
+void GUI_Extractor_TW3_BUNDLE::extract()
+{
+    _filesQueue.clear();
+    foreach (QString filename, _selectedPaths)
+    {
+        queueBundleFilesFromDir(filename);
+    }
+
+    _allFilesToProcessCount = _filesQueue.size();
+    _processedFilesCount = 0;
+
+    if (_allFilesToProcessCount > 0)
+    {
+        _ui->pushButton_extract->setEnabled(false);
+        processNextBundleFile();
+    }
+}
+
+void GUI_Extractor_TW3_BUNDLE::updateExtractButton()
+{
+    _ui->pushButton_extract->setEnabled(!_selectedPaths.isEmpty() && !_ui->lineEdit_destFolder->text().isEmpty());
 }
 
 void GUI_Extractor_TW3_BUNDLE::queueBundleFilesFromDir(QString file)
@@ -148,7 +162,6 @@ void GUI_Extractor_TW3_BUNDLE::extractBundleFile(QString file)
     QObject::connect(_extractor, SIGNAL(error()), this, SLOT(extractFail()));
     QObject::connect(_extractor, SIGNAL(finished()), this, SLOT(extractEnd()));
 
-    //_ui->pushButton_extract->setEnabled(false);
     _ui->label_status->setText("State : Working on " + file + "... (" + QString::number(_processedFilesCount + 1) + "/" + QString::number(_allFilesToProcessCount) + ")");
     extractSetProgress(0);
     _thread->start();
@@ -197,7 +210,7 @@ void GUI_Extractor_TW3_BUNDLE::extractEnd()
     {
         _ui->progressBar->setValue(_ui->progressBar->maximum());
         _ui->label_status->setText("State : End");
-        _ui->pushButton_extract->setEnabled(true);
+        updateExtractButton();
     }
 }
 
@@ -210,6 +223,6 @@ void GUI_Extractor_TW3_BUNDLE::extractFail()
     {
         _ui->progressBar->setValue(_ui->progressBar->maximum());
         _ui->label_status->setText("State : Fatal error during the extraction.");
-        _ui->pushButton_extract->setEnabled(true);
+        updateExtractButton();
     }
 }

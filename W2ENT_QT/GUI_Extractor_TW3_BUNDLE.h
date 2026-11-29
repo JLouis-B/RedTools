@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include <QQueue>
+#include <QStringList>
 
 class Extractor_TW3_BUNDLE;
 
@@ -23,6 +24,8 @@ public slots:
     void destroyWindow();
     void selectFolder();
     void selectFilesToUnpack();
+    void extract();
+    void updateExtractButton();
     void extractBundleFile(QString file);
 
     void extractSetProgress(int value);
@@ -36,6 +39,7 @@ private:
     QThread* _thread;
     Extractor_TW3_BUNDLE* _extractor;
     QQueue<QString> _filesQueue;
+    QStringList _selectedPaths;
 
     int _allFilesToProcessCount;
     int _processedFilesCount;

@@ -47,12 +47,28 @@ void Extractor_TW3_BUNDLE::extractDecompressedFile(QFile& file, QString exportFo
 {
     int lastProgression = 0;
 
+    // First find if we are in the legacy or remaster format
+    bool bUseNewBundleFileVersion = true;
+    file.seek(20);
+    const quint32 versionFlag = readUInt32(file);
+    if (versionFlag == 65539)
+    {
+        bUseNewBundleFileVersion = false;
+    }
+
+    // And read file
+    file.seek(0);
     char magic[9] = "\0";
     file.read(magic, 8); // POTATO70
     LoggerManager::Instance()->addLineAndFlush(magic);
 
     // Size of the file
-    const quint64 bundleFileSize = readUInt64(file);
+    const quint64 bundleFileSize = bUseNewBundleFileVersion ? readUInt64(file) : readUInt32(file);
+    if (!bUseNewBundleFileVersion)
+    {
+        // Seem to be another int32
+        relativeSeek(file, 4);
+    }
 
     // Size of the next part (the list and infos of all files contained)
     const quint32 fileTableSize = readUInt32(file);
@@ -60,9 +76,6 @@ void Extractor_TW3_BUNDLE::extractDecompressedFile(QFile& file, QString exportFo
     relativeSeek(file, 12);
     // End of header
 
-
-    // TODO: Add an option in the UI to choose legacy, and refacto the 2 codes
-    const bool bUseNewBundleFileVersion = true;
     const quint32 entrySize = bUseNewBundleFileVersion ? 304 : 320;
 
     const quint32 entryCount = fileTableSize / entrySize;
@@ -104,6 +117,7 @@ void Extractor_TW3_BUNDLE::extractDecompressedFile(QFile& file, QString exportFo
             entry.compressedSize = readUInt32(file);
             entry.offset = readUInt32(file);
             const qint64 timestamp = readInt64(file);
+            relativeSeek(file, 16);
 
             relativeSeek(file, 4); // dummy
             entry.compressionType = readInt32(file);

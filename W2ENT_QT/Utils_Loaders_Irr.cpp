@@ -4,6 +4,9 @@
 
 #include "CompileConfig.h"
 
+namespace UtilsLoadersIrr
+{
+
 void checkOutOfBound(io::IReadFile* file, size_t sizeToRead)
 {
 #ifdef IS_A_DEVELOPMENT_BUILD
@@ -186,4 +189,6 @@ void JointHelper::DebugJointsHierarchy(const scene::ISkinnedMesh* mesh)
         JointHelper::DebugJointRecursive(roots[i], 0);
     }
 }
+
+} // namespace UtilsLoadersIrr
 

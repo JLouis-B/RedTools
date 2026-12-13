@@ -16,6 +16,9 @@
 
 #include "IO_MeshLoader_CEF.h"
 
+using namespace UtilsLoadersIrr;
+
+
 IO_MeshLoader_TheCouncil_Prefab::IO_MeshLoader_TheCouncil_Prefab(scene::ISceneManager* smgr, io::IFileSystem* fs)
     : SceneManager(smgr),
       FileSystem(fs)

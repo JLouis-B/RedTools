@@ -76,7 +76,7 @@ void TW3_DataCache::skin()
     {
         BoneEntry bone = _bones[i];
 
-        scene::ISkinnedMesh::SJoint* joint = JointHelper::GetJointByName(_owner, bone._name);
+        scene::ISkinnedMesh::SJoint* joint = UtilsLoadersIrr::JointHelper::GetJointByName(_owner, bone._name);
         if (joint == nullptr)
         {
             std::cout << "Error, no joint" << std::endl;

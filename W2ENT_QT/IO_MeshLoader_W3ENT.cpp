@@ -7,9 +7,11 @@
 
 #include "Utils_Halffloat.h"
 #include "Utils_Loaders_Irr.h"
-#include "Utils_Qt_Irr.h"
 
 #include "Settings.h"
+
+using namespace UtilsLoadersIrr;
+
 
 namespace irr
 {

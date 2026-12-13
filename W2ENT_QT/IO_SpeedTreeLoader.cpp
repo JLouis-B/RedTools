@@ -1,8 +1,10 @@
 #include "IO_SpeedTreeLoader.h"
 
 #include "Utils_Loaders_Irr.h"
+
 #include <iostream>
 
+using namespace UtilsLoadersIrr;
 using namespace irr;
 
 IO_SpeedTreeLoader::IO_SpeedTreeLoader(io::IFileSystem* fileSystem) : FileSystem(fileSystem)

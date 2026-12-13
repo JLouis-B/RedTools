@@ -14,6 +14,7 @@
 
 #include "IO_MeshLoader_TheCouncil_Prefab.h"
 
+using namespace UtilsLoadersIrr;
 
 
 

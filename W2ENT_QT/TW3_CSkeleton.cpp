@@ -2,6 +2,8 @@
 
 #include "Utils_Loaders_Irr.h"
 
+using namespace UtilsLoadersIrr;
+
 #include <iostream>
 
 TW3_CSkeleton::TW3_CSkeleton() : nbBones(0)

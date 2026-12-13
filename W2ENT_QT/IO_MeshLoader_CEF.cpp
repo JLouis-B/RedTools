@@ -9,6 +9,9 @@
 #include "Utils_Qt_Irr.h"
 #include "Utils_Halffloat.h"
 
+using namespace UtilsLoadersIrr;
+
+
 IO_MeshLoader_CEF::IO_MeshLoader_CEF(scene::ISceneManager* smgr, io::IFileSystem* fs)
     : SceneManager(smgr), FileSystem(fs)
 {

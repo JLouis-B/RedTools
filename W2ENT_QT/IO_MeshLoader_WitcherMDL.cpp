@@ -9,6 +9,9 @@
 #include "Utils_Loaders_Irr.h"
 #include "Utils_Qt_Irr.h"
 
+using namespace UtilsLoadersIrr;
+
+
 enum NodeType
 {
     kNodeTypeNode         = 0x00000001,

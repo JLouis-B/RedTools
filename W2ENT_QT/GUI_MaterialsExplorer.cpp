@@ -12,6 +12,8 @@
 #include "Utils_Qt_Irr.h"
 #include "Settings.h"
 
+using namespace UtilsLoadersIrr;
+
 RichTextDelegate::RichTextDelegate(QObject *parent):QItemDelegate(parent)
 {
 }

@@ -1,9 +1,13 @@
 #include "Utils_RedEngine.h"
 
 #include "Utils_Loaders_Irr.h"
+
 #include "Log/LoggerManager.h"
 
 #include <iostream>
+
+using namespace UtilsLoadersIrr;
+
 
 // useless ?
 /*

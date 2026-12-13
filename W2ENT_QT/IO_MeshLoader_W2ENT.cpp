@@ -14,7 +14,8 @@
 #include "Settings.h"
 
 #include <vector>
-#include <sstream>
+
+using namespace UtilsLoadersIrr;
 
 
 namespace irr

@@ -5,6 +5,8 @@
 
 #include "Utils_Loaders_Irr.h"
 
+using namespace UtilsLoadersIrr;
+
 GUI_ExtFilesExplorer::GUI_ExtFilesExplorer(QIrrlichtWidget* irrlicht, QWidget *parent) :
     QDialog(parent), _irrlicht(irrlicht),
     _ui(new Ui::GUI_ExtFilesExplorer)

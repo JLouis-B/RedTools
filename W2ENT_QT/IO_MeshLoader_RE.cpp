@@ -9,6 +9,8 @@
 
 #include "Utils_Loaders_Irr.h"
 
+using namespace UtilsLoadersIrr;
+
 namespace irr
 {
 namespace scene

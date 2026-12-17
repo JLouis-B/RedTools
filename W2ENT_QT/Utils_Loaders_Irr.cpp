@@ -36,13 +36,15 @@ core::stringc readString(io::IReadFile* file, u32 stringSize)
 core::stringc readStringUntilNull(io::IReadFile* file)
 {
     core::stringc returnedString;
-    char c;
+    c8 c;
     while (1)
     {
-       file->read(&c, 1);
-       if (c == 0x00)
-           break;
-       returnedString.append(c);
+        if (file->read(&c, 1) == 0)
+            break;
+        if (c == 0x00)
+            break;
+
+        returnedString.append(c);
     }
 
     return returnedString;
